@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CarHandler : MonoBehaviour
@@ -8,6 +9,9 @@ public class CarHandler : MonoBehaviour
     [SerializeField]
     Transform gameModel;
 
+    [SerializeField]
+    ExplodeHandler explodeHandler;
+
     float maxSteerVelocity = 2;
     float maxForwardVelocity = 30;
 
@@ -16,6 +20,8 @@ public class CarHandler : MonoBehaviour
     float steeringMultiplier = 5;
 
     Vector2 input = Vector2.zero;
+
+    bool isExploded = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,11 +31,22 @@ public class CarHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isExploded)
+            return;
         gameModel.transform.rotation = Quaternion.Euler(0, rb.linearVelocity.x * 5, 0);
     }
 
     private void FixedUpdate()
     {
+        if (isExploded)
+        {
+            rb.linearDamping = rb.linearVelocity.z * 0.1f;
+            rb.linearDamping = Mathf.Clamp(rb.linearDamping, 1.5f, 10);
+
+            rb.MovePosition(Vector3.Lerp(transform.position, new Vector3(0, 0, transform.position.z), Time.deltaTime * 0.5f));
+            return;
+        }
+
         if (input.y > 0)
             Accelerate();
         else
@@ -89,5 +106,37 @@ public class CarHandler : MonoBehaviour
         inputVector.Normalize();
 
         input = inputVector;
+    }
+
+    IEnumerator SlowDownTimeCO()
+    {
+        while (Time.timeScale > 0.2f)
+        {
+            Time.timeScale -= Time.deltaTime * 2;
+
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(0.5f);
+
+        while (Time.timeScale <= 1.0f)
+        {
+            Time.timeScale += Time.deltaTime;
+
+            yield return null;
+        }
+        Time.timeScale = 1.0f;
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        Debug.Log($"Hit {collision.collider.name}");
+
+        Vector3 velocity = rb.linearVelocity;
+        explodeHandler.Explode(velocity * 45);
+
+        isExploded = true;
+
+        StartCoroutine(SlowDownTimeCO());
     }
 }
