@@ -21,10 +21,10 @@ RenderSettings:
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientEquatorColor: {r: 0.74, g: 0.74, b: 0.74, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -32,7 +32,7 @@ RenderSettings:
   m_FlareFadeSpeed: 3
   m_HaloTexture: {fileID: 0}
   m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
-  m_DefaultReflectionMode: 0
+  m_DefaultReflectionMode: 1
   m_DefaultReflectionResolution: 128
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
@@ -184,7 +184,7 @@ MonoBehaviour:
     FieldOfView: 60.000004
     OrthographicSize: 5
     NearClipPlane: 0.3
-    FarClipPlane: 1000
+    FarClipPlane: 300
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -208,13 +208,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 186188751}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.26274493, y: -0.0002357801, z: 0.00006420588, w: 0.96486527}
+  m_LocalRotation: {x: 0.17364816, y: -0.00024065337, z: 0.00004243368, w: 0.9848078}
   m_LocalPosition: {x: 0, y: 1, z: -1.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 30.466, y: -0.028, z: 0}
+  m_LocalEulerAnglesHint: {x: 20, y: -0.028, z: 0}
 --- !u!114 &186188756
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,7 +315,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
+  far clip plane: 300
   field of view: 60.000004
   orthographic: 0
   orthographic size: 5
@@ -342,13 +342,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.26269442, y: -0.00023578347, z: 0.00006419354, w: 0.9648791}
-  m_LocalPosition: {x: 0, y: 1, z: -1.7}
+  m_LocalRotation: {x: 0.17364816, y: -0.00024065337, z: 0.00004243368, w: 0.9848078}
+  m_LocalPosition: {x: -3.8630425e-11, y: 1.0000001, z: -1.6999996}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 30.466, y: -0.028, z: 0}
+  m_LocalEulerAnglesHint: {x: 3.821, y: -0.028, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438,9 +438,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndlessLevelHandler
   sectionPrefabs:
-  - {fileID: 5866473533685708494, guid: f050d249851008946ba0ddee3dd59726, type: 3}
+  - {fileID: 5866473533685708494, guid: e59cbe7fda06f1143b382f9ccb3e4482, type: 3}
   - {fileID: 1075232012942382039, guid: 68e06cdc5f3022d4ba01967f40c0ca41, type: 3}
   - {fileID: 1438970280657836372, guid: 5111a049b8a9f0546b928b1300597fe1, type: 3}
+  - {fileID: 5866473533685708494, guid: 62e82e6284b3c884fb956aa57aaf97cd, type: 3}
+  - {fileID: 1438970280657836372, guid: 429a88bcbaa47d24b829df937538a53d, type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -470,16 +472,16 @@ Light:
   serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
+  m_Intensity: 1.5
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
-    m_Type: 2
+    m_Type: 1
     m_Resolution: -1
     m_CustomResolution: -1
-    m_Strength: 1
+    m_Strength: 0.5
     m_Bias: 0.05
     m_NormalBias: 0.4
     m_NearPlane: 0.2
@@ -633,7 +635,7 @@ MonoBehaviour:
   priority: 0
   blendDistance: 0
   weight: 1
-  sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+  sharedProfile: {fileID: 11400000, guid: 31477d4699ff3dc4daf4af7d65e913d8, type: 2}
 --- !u!4 &832575519
 Transform:
   m_ObjectHideFlags: 0
@@ -864,7 +866,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1438970280657836372, guid: 5111a049b8a9f0546b928b1300597fe1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7582284577269448395, guid: 5111a049b8a9f0546b928b1300597fe1, type: 3}
       propertyPath: m_LocalPosition.x
