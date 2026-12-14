@@ -22,10 +22,12 @@ public class CarHandler : MonoBehaviour
     Vector2 input = Vector2.zero;
 
     bool isExploded = false;
+
+    bool isPlayer = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        isPlayer = CompareTag("Player");
     }
 
     // Update is called once per frame
@@ -108,6 +110,11 @@ public class CarHandler : MonoBehaviour
         input = inputVector;
     }
 
+    public void SetMaxSpeed(float newMaxSpeed)
+    {
+        maxForwardVelocity = newMaxSpeed;
+    }
+
     IEnumerator SlowDownTimeCO()
     {
         while (Time.timeScale > 0.2f)
@@ -130,7 +137,16 @@ public class CarHandler : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log($"Hit {collision.collider.name}");
+        if (!isPlayer)
+        {
+            if (collision.transform.root.CompareTag("Untagged"))
+                return;
+
+            if (collision.transform.root.CompareTag("CarAI"))
+            {
+                return;
+            }
+        }
 
         Vector3 velocity = rb.linearVelocity;
         explodeHandler.Explode(velocity * 45);
