@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using System;
 
 public class CarHandler : MonoBehaviour
 {
@@ -28,6 +29,8 @@ public class CarHandler : MonoBehaviour
     float carStartPositionZ;
     float distanceTravelled = 0;
     public float DistanceTravelled => distanceTravelled;
+
+    public event Action<CarHandler> OnPlayerCrashed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -162,6 +165,8 @@ public class CarHandler : MonoBehaviour
         explodeHandler.Explode(velocity * 45);
 
         isExploded = true;
+
+        OnPlayerCrashed?.Invoke(this);
 
         StartCoroutine(SlowDownTimeCO());
     }
