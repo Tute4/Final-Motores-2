@@ -24,10 +24,16 @@ public class CarHandler : MonoBehaviour
     bool isExploded = false;
 
     bool isPlayer = true;
+
+    float carStartPositionZ;
+    float distanceTravelled = 0;
+    public float DistanceTravelled => distanceTravelled;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         isPlayer = CompareTag("Player");
+
+        carStartPositionZ = transform.position.z;
     }
 
     // Update is called once per frame
@@ -36,7 +42,11 @@ public class CarHandler : MonoBehaviour
         if (isExploded)
             return;
         gameModel.transform.rotation = Quaternion.Euler(0, rb.linearVelocity.x * 5, 0);
+
+        distanceTravelled = transform.position.z - carStartPositionZ;
     }
+
+
 
     private void FixedUpdate()
     {
