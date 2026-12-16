@@ -747,7 +747,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 162710034890449980, guid: 5c76bd9a5f599014d9e5d638359d88be, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1363968707}
   m_SourcePrefab: {fileID: 100100000, guid: 5c76bd9a5f599014d9e5d638359d88be, type: 3}
 --- !u!1 &508739563
 GameObject:
@@ -1615,6 +1618,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1204887424}
   m_CullTransparentMesh: 1
+--- !u!1 &1363968700 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 162710034890449980, guid: 5c76bd9a5f599014d9e5d638359d88be, type: 3}
+  m_PrefabInstance: {fileID: 453336403}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1363968707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1363968700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 375d1cbcb4205254e930d15e5149622e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WheelPhysicsCar
+  wheels: []
+  motorTorque: 1200
+  brakeTorque: 2500
+  maxSteerAngle: 28
+  centerOfMass: {fileID: 0}
 --- !u!1 &1553629942
 GameObject:
   m_ObjectHideFlags: 0
