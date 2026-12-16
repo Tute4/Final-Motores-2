@@ -17,16 +17,15 @@ public class UIHandler : MonoBehaviour
 
     CarHandler playerCarHandler;
 
-    void Awake()
-    {
-        playerCarHandler = GameObject.FindGameObjectWithTag("Player").GetComponent<CarHandler>();
-        playerCarHandler.OnPlayerCrashed += PlayerCarHandler_OnPlayerCrashed;
-    }
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gameOverCanvasGroup.interactable = false;
         gameOverCanvasGroup.alpha = 0;
+
+        playerCarHandler = GameObject.FindGameObjectWithTag("Player").GetComponent<CarHandler>();
+        playerCarHandler.OnPlayerCrashed += PlayerCarHandler_OnPlayerCrashed;
     }
 
     // Update is called once per frame

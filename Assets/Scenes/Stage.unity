@@ -269,6 +269,7 @@ GameObject:
   - component: {fileID: 330585548}
   - component: {fileID: 330585550}
   - component: {fileID: 330585549}
+  - component: {fileID: 330585551}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -458,9 +459,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AICarSpawner
   carAIPreFabs:
   - {fileID: 3680165555203071684, guid: e77d971cb9ac8124f8eb9feb0ea8a551, type: 3}
+  - {fileID: 162710034890449980, guid: 8d48d708eecec5e429a91db94b52d1b2, type: 3}
+  - {fileID: 8717028464688585548, guid: e978f205130bf29409cc7ef051ff627f, type: 3}
   otherCarsLayerMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &330585551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b029c216029bd58489a5fa7233aec93b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCarSpawner
+  carPrefabs:
+  - {fileID: 3937998847719994362, guid: f395efe85d8bc8d4fbd6f67d061d797d, type: 3}
+  - {fileID: 162710034890449980, guid: 5c76bd9a5f599014d9e5d638359d88be, type: 3}
+  - {fileID: 8717028464688585548, guid: 09da6e885ea92594783b82197abb0cc1, type: 3}
+  cinemachineCamera: {fileID: 186188754}
+  isMainMenu: 0
 --- !u!1 &383193845
 GameObject:
   m_ObjectHideFlags: 0
@@ -1979,6 +2000,10 @@ PrefabInstance:
     - target: {fileID: 3937998847719994362, guid: f395efe85d8bc8d4fbd6f67d061d797d, type: 3}
       propertyPath: m_Name
       value: Car Base PF
+      objectReference: {fileID: 0}
+    - target: {fileID: 3937998847719994362, guid: f395efe85d8bc8d4fbd6f67d061d797d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6673285493264265422, guid: f395efe85d8bc8d4fbd6f67d061d797d, type: 3}
       propertyPath: m_LocalPosition.x

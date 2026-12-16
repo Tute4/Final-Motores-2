@@ -11,7 +11,14 @@ public class CarHandler : MonoBehaviour
     Transform gameModel;
 
     [SerializeField]
+    MeshRenderer carMeshRenderer;
+
+    public MeshRenderer CarMeshRenderer => carMeshRenderer;
+
+    [SerializeField]
     ExplodeHandler explodeHandler;
+
+    
 
     float maxSteerVelocity = 2;
     float maxForwardVelocity = 30;
